@@ -15,6 +15,7 @@ import QuoteStudio from "./pages/QuoteStudio";
 import ShareAnalytics from "./pages/ShareAnalytics";
 import Community from "./pages/Community";
 import CircleDetail from "./pages/CircleDetail";
+import EventDetail from "./pages/EventDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,6 +38,7 @@ const App = () => (
             <Route path="/share-analytics" element={<ShareAnalytics />} />
             <Route path="/community" element={<Community />} />
             <Route path="/community/circle/:circleId" element={<CircleDetail />} />
+            <Route path="/event/:eventId" element={<EventDetail />} />
             <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>

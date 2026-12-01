@@ -18,7 +18,8 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { Menu, X, Calendar, MapPin, Users, FileText, Bot, Wallet, Trophy, Moon, Sun } from "lucide-react";
+import { Menu, X, Calendar, MapPin, Users, FileText, Bot, Wallet, Trophy, Moon, Sun, Ticket } from "lucide-react";
+import { vybzPassLink } from "@/lib/externalLinks";
 import { useTheme } from "next-themes";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -139,6 +140,16 @@ const Navigation = () => {
             <Button variant="ghost" asChild>
               <Link to="/community">Community</Link>
             </Button>
+            <Button variant="ghost" asChild className="text-primary">
+              <a
+                href={vybzPassLink("header_menu")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Ticket className="w-4 h-4 mr-2" />
+                {t("common.ticketsByVybzPass", "Tickets by VybzPass")}
+              </a>
+            </Button>
             
             <LanguageSwitcher />
             
@@ -218,6 +229,17 @@ const Navigation = () => {
               <Button variant="ghost" className="justify-start">Blog</Button>
               <Button variant="ghost" className="justify-start" asChild>
                 <Link to="/community">Community</Link>
+              </Button>
+              <Button variant="ghost" className="justify-start text-primary" asChild>
+                <a
+                  href={vybzPassLink("header_menu")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <Ticket className="w-4 h-4 mr-2" />
+                  {t("common.ticketsByVybzPass", "Tickets by VybzPass")}
+                </a>
               </Button>
               {user ? (
                 <>

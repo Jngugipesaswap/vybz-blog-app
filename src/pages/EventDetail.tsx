@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Ticket, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { vybzPassLink, VYBZPASS_URL } from "@/lib/externalLinks";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SocialShare from "@/components/SocialShare";
@@ -70,9 +71,28 @@ export default function EventDetail() {
               }}
             />
 
-            <Button size="lg" className="w-full">
-              Get Tickets
+            <Button size="lg" className="w-full" asChild>
+              <a
+                href={vybzPassLink("event_page", eventData.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Ticket className="w-5 h-5 mr-2" />
+                Buy tickets on VybzPass
+                <ExternalLink className="w-4 h-4 ml-2 opacity-70" />
+              </a>
             </Button>
+            <p className="text-xs text-muted-foreground text-center -mt-3">
+              Tickets by{" "}
+              <a
+                href={VYBZPASS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                VybzPass
+              </a>
+            </p>
           </div>
         </div>
 

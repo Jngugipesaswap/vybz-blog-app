@@ -1,9 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { Calendar, MapPin, Clock, Ticket, Heart } from "lucide-react";
+import { Calendar, MapPin, Clock, Ticket, Heart, ExternalLink } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import SocialShare from "@/components/SocialShare";
+import { vybzPassLink } from "@/lib/externalLinks";
 
 interface EventCardProps {
   id: string;
@@ -31,9 +34,17 @@ const EventCard = ({
   featured = false
 }: EventCardProps) => {
   const [isLiked, setIsLiked] = useState(false);
+  const { t } = useTranslation();
+  const navigate = useNavigate();
 
   return (
-    <Card className="group cursor-pointer hover-lift overflow-hidden bg-card shadow-none border-0 transition-all">
+    <Card
+      className="group cursor-pointer hover-lift overflow-hidden bg-card shadow-none border-0 transition-all"
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a, button")) return;
+        navigate(`/event/${id}`);
+      }}
+    >
       <CardHeader className="p-0 relative">
         <div className="relative h-48 overflow-hidden">
           <img
@@ -102,14 +113,25 @@ const EventCard = ({
         />
       </CardContent>
 
-      <CardFooter className="p-4 pt-0 flex items-center justify-between bg-card/40">
+      <CardFooter className="p-4 pt-0 flex items-center justify-between gap-3 bg-card/40">
         <div className="flex flex-col">
           <span className="text-xs text-muted-foreground uppercase tracking-wide">Starting from</span>
           <span className="text-xl font-black text-primary">{price}</span>
         </div>
-        <Button className="bg-primary hover:bg-primary/80 text-primary-foreground font-black uppercase tracking-wide">
-          <Ticket className="w-4 h-4 mr-2" />
-          Get Tickets
+        <Button
+          asChild
+          className="bg-primary hover:bg-primary/80 text-primary-foreground font-black uppercase tracking-wide text-xs h-9 px-3 whitespace-nowrap shrink-0"
+        >
+          <a
+            href={vybzPassLink("event_card", id)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Ticket className="w-3.5 h-3.5 mr-1.5" />
+            {t("events.buyOnVybzPass", "Buy tickets on VybzPass")}
+            <ExternalLink className="w-3 h-3 ml-1.5 opacity-70" />
+          </a>
         </Button>
       </CardFooter>
     </Card>

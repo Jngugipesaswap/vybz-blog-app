@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { vybzPassLink, JARONARO_URL } from "@/lib/externalLinks";
 
 const Footer = () => {
   return (
@@ -69,6 +70,16 @@ const Footer = () => {
               <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Venues</a></li>
               <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Blog</a></li>
               <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
+              <li>
+                <a
+                  href={vybzPassLink("footer")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Tickets by VybzPass
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -115,9 +126,22 @@ const Footer = () => {
         <Separator className="my-8 bg-border" />
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            © 2024 The Vybz Circle. All rights reserved.
-          </p>
+          <div className="text-center md:text-left space-y-1">
+            <p className="text-muted-foreground text-sm">
+              © 2024 The Vybz Circle. All rights reserved.
+            </p>
+            <p className="text-muted-foreground text-sm">
+              Powered by{" "}
+              <a
+                href={JARONARO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-semibold"
+              >
+                Jaronaro Digital Solutions
+              </a>
+            </p>
+          </div>
           <div className="flex gap-6 text-sm">
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Terms of Service</a>

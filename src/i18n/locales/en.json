@@ -19,7 +19,8 @@
     "share": "Share",
     "loading": "Loading...",
     "error": "Error",
-    "success": "Success"
+    "success": "Success",
+    "ticketsByVybzPass": "Tickets by VybzPass"
   },
   "hero": {
     "title": "Discover Nairobi's Vibrant Events",
@@ -36,6 +37,7 @@
     "price": "Price",
     "viewDetails": "View Details",
     "getTickets": "Get Tickets",
+    "buyOnVybzPass": "Buy tickets on VybzPass",
     "noEvents": "No events found"
   },
   "venues": {

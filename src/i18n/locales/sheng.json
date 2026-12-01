@@ -19,7 +19,8 @@
     "share": "Share",
     "loading": "Inapakia...",
     "error": "Kuna Shida",
-    "success": "Iko Poa"
+    "success": "Iko Poa",
+    "ticketsByVybzPass": "Ma-Tiketi na VybzPass"
   },
   "hero": {
     "title": "Discover Vybz za Nai",
@@ -36,6 +37,7 @@
     "price": "Bei",
     "viewDetails": "Cheki Details",
     "getTickets": "Pata Tiketi",
+    "buyOnVybzPass": "Nunua ma-tiketi kwenye VybzPass",
     "noEvents": "Hamna events bro"
   },
   "venues": {

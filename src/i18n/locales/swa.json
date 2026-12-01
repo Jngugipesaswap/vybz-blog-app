@@ -19,7 +19,8 @@
     "share": "Shiriki",
     "loading": "Inapakia...",
     "error": "Hitilafu",
-    "success": "Mafanikio"
+    "success": "Mafanikio",
+    "ticketsByVybzPass": "Tiketi na VybzPass"
   },
   "hero": {
     "title": "Gundua Matukio ya Nairobi",
@@ -36,6 +37,7 @@
     "price": "Bei",
     "viewDetails": "Angalia Maelezo",
     "getTickets": "Pata Tiketi",
+    "buyOnVybzPass": "Nunua tiketi kwenye VybzPass",
     "noEvents": "Hakuna matukio"
   },
   "venues": {
