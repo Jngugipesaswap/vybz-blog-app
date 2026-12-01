@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 import { ArrowLeft, Ticket, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { vybzPassLink, VYBZPASS_URL } from "@/lib/externalLinks";
@@ -7,26 +8,36 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SocialShare from "@/components/SocialShare";
 import { ContentUpload } from "@/components/ContentUpload";
 import { ReviewsSection } from "@/components/ReviewsSection";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { getEventById } from "@/lib/events";
 
-// Example event detail page showing all Phase 6 features
 export default function EventDetail() {
   const navigate = useNavigate();
-  const [eventData] = useState({
-    id: "sample-event-1",
-    title: "Nairobi Music Festival 2024",
-    description: "Experience the biggest music festival in East Africa featuring top artists and incredible performances.",
-    image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800",
-    location: "Uhuru Gardens, Nairobi",
-    date: "December 15-17, 2024"
-  });
+  const { eventId } = useParams();
+  const { t } = useTranslation();
+  const eventData = getEventById(eventId);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [eventId]);
+
+  if (!eventData) {
+    return (
+      <main className="min-h-screen bg-background container mx-auto px-4 py-8">
+        <h1 className="text-3xl font-bold mb-4">Event not found</h1>
+        <Button asChild variant="ghost">
+          <Link to="/#events"><ArrowLeft className="w-4 h-4 mr-2" />Back to Events</Link>
+        </Button>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         <Button
           variant="ghost"
-          onClick={() => navigate("/")}
+          onClick={() => navigate("/#events")}
           className="mb-6"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
@@ -44,11 +55,13 @@ export default function EventDetail() {
           
           <div className="space-y-6">
             <div>
-              <h1 className="text-4xl font-bold mb-4">{eventData.title}</h1>
+              <h1 className="text-3xl md:text-4xl font-bold mb-4 break-words">{eventData.title}</h1>
               <p className="text-muted-foreground mb-4">{eventData.description}</p>
               <div className="space-y-2 text-sm">
-                <p><strong>Location:</strong> {eventData.location}</p>
+                <p><strong>Location:</strong> {eventData.venue}</p>
                 <p><strong>Date:</strong> {eventData.date}</p>
+                <p><strong>Time:</strong> {eventData.time}</p>
+                <p><strong>Starting from:</strong> {eventData.price}</p>
               </div>
             </div>
 
@@ -71,14 +84,14 @@ export default function EventDetail() {
               }}
             />
 
-            <Button size="lg" className="w-full" asChild>
+            <Button size="lg" className="w-full h-auto min-h-11 py-3 whitespace-normal text-center" asChild>
               <a
                 href={vybzPassLink("event_page", eventData.id)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Ticket className="w-5 h-5 mr-2" />
-                Buy tickets on VybzPass
+                <span>{t("events.buyOnVybzPass", "Buy tickets on VybzPass")}</span>
                 <ExternalLink className="w-4 h-4 ml-2 opacity-70" />
               </a>
             </Button>
@@ -114,8 +127,7 @@ export default function EventDetail() {
               <CardContent className="pt-6">
                 <h3 className="text-xl font-semibold mb-4">About This Event</h3>
                 <p className="text-muted-foreground">
-                  This is where detailed event information would appear, including lineup,
-                  schedule, ticket information, venue details, and more.
+                  {eventData.description}
                 </p>
               </CardContent>
             </Card>

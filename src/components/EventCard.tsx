@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Calendar, MapPin, Clock, Ticket, Heart, ExternalLink } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import SocialShare from "@/components/SocialShare";
 import { vybzPassLink } from "@/lib/externalLinks";
@@ -47,11 +47,13 @@ const EventCard = ({
     >
       <CardHeader className="p-0 relative">
         <div className="relative h-48 overflow-hidden">
+          <Link to={`/event/${id}`} aria-label={`View ${title}`}>
           <img
             src={image}
             alt={title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
+          </Link>
           {featured && (
             <Badge className="absolute top-3 left-3 bg-primary text-primary-foreground font-bold uppercase">
               Featured
@@ -69,6 +71,8 @@ const EventCard = ({
               className={`w-9 h-9 rounded-full transition-all ${
                 isLiked ? 'bg-primary text-primary-foreground' : 'bg-card/80 backdrop-blur-sm border border-primary/40'
               }`}
+              aria-label={isLiked ? `Unlike ${title}` : `Like ${title}`}
+              aria-pressed={isLiked}
               onClick={(e) => {
                 e.stopPropagation();
                 setIsLiked(!isLiked);
@@ -88,7 +92,7 @@ const EventCard = ({
         </div>
         
         <h3 className="text-lg font-black mb-3 group-hover:text-primary transition-colors uppercase tracking-tight">
-          {title}
+          <Link to={`/event/${id}`}>{title}</Link>
         </h3>
 
         <div className="space-y-2 mb-4">
@@ -110,17 +114,20 @@ const EventCard = ({
           title={title}
           description={`${category} event at ${venue} on ${date}`}
           imageUrl={image}
+          url={`${window.location.origin}/event/${id}`}
+          contentType="event"
+          contentId={id}
         />
       </CardContent>
 
-      <CardFooter className="p-4 pt-0 flex items-center justify-between gap-3 bg-card/40">
+      <CardFooter className="p-4 pt-0 flex flex-wrap items-center justify-between gap-3 bg-card/40">
         <div className="flex flex-col">
           <span className="text-xs text-muted-foreground uppercase tracking-wide">Starting from</span>
-          <span className="text-xl font-black text-primary">{price}</span>
+          <span className="text-xl font-black text-primary whitespace-nowrap">{price}</span>
         </div>
         <Button
           asChild
-          className="bg-primary hover:bg-primary/80 text-primary-foreground font-black uppercase tracking-wide text-xs h-9 px-3 whitespace-nowrap shrink-0"
+          className="bg-primary hover:bg-primary/80 text-primary-foreground font-black uppercase tracking-wide text-xs h-auto min-h-11 px-3 py-2 whitespace-normal text-center max-w-full"
         >
           <a
             href={vybzPassLink("event_card", id)}
@@ -129,7 +136,7 @@ const EventCard = ({
             onClick={(e) => e.stopPropagation()}
           >
             <Ticket className="w-3.5 h-3.5 mr-1.5" />
-            {t("events.buyOnVybzPass", "Buy tickets on VybzPass")}
+            <span>{t("events.buyOnVybzPass", "Buy tickets on VybzPass")}</span>
             <ExternalLink className="w-3 h-3 ml-1.5 opacity-70" />
           </a>
         </Button>

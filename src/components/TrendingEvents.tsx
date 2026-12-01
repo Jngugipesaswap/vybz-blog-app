@@ -3,41 +3,20 @@ import { Badge } from "@/components/ui/badge";
 import EventCard from "./EventCard";
 import CategoryFilter from "./CategoryFilter";
 import { ArrowRight, TrendingUp } from "lucide-react";
-import concertVenue from "@/assets/concert-venue.jpg";
-import outdoorVenue from "@/assets/outdoor-venue.jpg";
-import { useState } from "react";
-
-const trendingEvents = [
-  {
-    id: "1",
-    title: "Club Noir Saturday Night",
-    image: concertVenue,
-    venue: "Westlands",
-    date: "Dec 15, 2024",
-    time: "11:00 PM",
-    price: "KSH 1,500",
-    category: "+18 Events",
-    ticketsLeft: 5,
-    featured: true,
-  },
-  {
-    id: "2",
-    title: "Kids Carnival & Fun Day",
-    image: outdoorVenue,
-    venue: "Uhuru Gardens",
-    date: "Dec 20, 2024",
-    time: "10:00 AM",
-    price: "KSH 800",
-    category: "Family Fun",
-    ticketsLeft: 25,
-  },
-];
+import { events as trendingEvents } from "@/lib/events";
+import { useEffect, useState } from "react";
 
 const TrendingEvents = () => {
   const [activeCategory, setActiveCategory] = useState("all");
 
+  useEffect(() => {
+    if (window.location.hash === "#events") {
+      document.getElementById("events")?.scrollIntoView();
+    }
+  }, []);
+
   return (
-    <section className="py-16 bg-background">
+    <section id="events" className="py-16 bg-background scroll-mt-24">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <Badge className="mb-6 bg-background border-2 border-primary text-primary px-6 py-3 text-sm font-bold uppercase tracking-widest">
